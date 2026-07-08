@@ -7,6 +7,35 @@ st.set_page_config(
     page_icon="🤖",
     layout="wide"
 )
+# ------------------------------
+# Sidebar
+# ------------------------------
+with st.sidebar:
+
+    st.header("📄 Documents")
+
+    uploaded_file = st.file_uploader(
+        "Upload a PDF",
+        type=["pdf"]
+    )
+
+    st.divider()
+
+    if st.button("🗑️ Clear Chat"):
+        st.session_state.messages = [
+            {
+                "role": "assistant",
+                "content": "Hello! 👋 I'm your AI Customer Support Assistant."
+            }
+        ]
+        st.rerun()
+
+    st.divider()
+
+    st.markdown("### ℹ️ About")
+    st.write(
+        "This chatbot will answer questions using uploaded documents and AI."
+    )
 
 st.title("🤖 AI Customer Support Chatbot")
 
