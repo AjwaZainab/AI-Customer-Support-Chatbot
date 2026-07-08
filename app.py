@@ -1,5 +1,7 @@
 import streamlit as st
 
+# Page Configuration
+
 st.set_page_config(
     page_title="AI Customer Support Chatbot",
     page_icon="🤖",
@@ -8,6 +10,42 @@ st.set_page_config(
 
 st.title("🤖 AI Customer Support Chatbot")
 
-st.write("Welcome! This is our AI Customer Support Chatbot.")
+# Chat History
 
-st.info("This project will use RAG + Gemini to answer questions from uploaded documents.")
+if "messages" not in st.session_state:
+    st.session_state.messages = [
+        {
+            "role": "assistant",
+            "content": "Hello! 👋 I'm your AI Customer Support Assistant. How can I help you today?"
+        }
+    ]
+
+
+# Display Messages
+
+for message in st.session_state.messages:
+    with st.chat_message(message["role"]):
+        st.write(message["content"])
+
+
+# User Input
+
+user_prompt = st.chat_input("Type your message...")
+
+if user_prompt:
+
+    st.session_state.messages.append(
+        {
+            "role": "user",
+            "content": user_prompt
+        }
+    )
+
+    st.session_state.messages.append(
+        {
+            "role": "assistant",
+            "content": "This is a placeholder response. Soon I'll answer using AI!"
+        }
+    )
+
+    st.rerun()
